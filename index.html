@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gravel-Pässe ab Zürich · ~60 km / ~1200 Hm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,500&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3ede1; --paper-2:#ece3d2; --ink:#23312a; --ink-soft:#4f5d52;
+    --line:#c9bda4; --line-soft:#d8cdb6; --forest:#2f5d4f; --rust:#c25a2b;
+    --star-empty:#cdbfa3; --shadow:rgba(35,49,42,.12);
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0; background-color:var(--paper);
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(47,93,79,.06), transparent 38%),
+      radial-gradient(circle at 88% 82%, rgba(194,90,43,.06), transparent 42%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23bcae93' stroke-opacity='0.18' stroke-width='1'%3E%3Cpath d='M-20 60 C40 20 90 90 140 50 200 10 240 80 280 50'/%3E%3Cpath d='M-20 100 C40 60 90 130 140 90 200 50 240 120 280 90'/%3E%3Cpath d='M-20 140 C40 100 90 170 140 130 200 90 240 160 280 130'/%3E%3Cpath d='M-20 180 C40 140 90 210 140 170 200 130 240 200 280 170'/%3E%3C/g%3E%3C/svg%3E");
+    color:var(--ink); font-family:'Archivo',sans-serif; line-height:1.5;
+    padding:clamp(18px,4vw,56px);
+  }
+  .wrap{max-width:1220px;margin:0 auto;}
+  header{margin-bottom:30px;}
+  .kicker{text-transform:uppercase;letter-spacing:.28em;font-size:11.5px;font-weight:600;color:var(--rust);margin:0 0 10px;}
+  h1{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(31px,5.2vw,52px);line-height:1.02;letter-spacing:-.01em;margin:0 0 12px;}
+  h1 em{font-style:italic;font-weight:500;color:var(--forest);}
+  .sub{max-width:66ch;font-size:15px;color:var(--ink-soft);margin:0;}
+
+  .legend{display:flex;flex-wrap:wrap;gap:10px 26px;margin:22px 0 6px;padding:14px 18px;
+    background:linear-gradient(180deg,var(--paper-2),rgba(236,227,210,.4));border:1px solid var(--line);border-radius:3px;font-size:12.5px;color:var(--ink-soft);}
+  .legend b{color:var(--ink);font-weight:600;}
+  .legend .item{display:flex;align-items:center;gap:7px;}
+  .legend .hint{flex-basis:100%;font-style:italic;opacity:.85;}
+
+  .scroll{overflow-x:auto;margin-top:18px;border-radius:4px;}
+  table{border-collapse:separate;border-spacing:0;width:100%;min-width:1000px;background:rgba(248,243,233,.65);box-shadow:0 18px 40px -28px var(--shadow);}
+  thead th{position:sticky;top:0;background:var(--forest);color:#f3ede1;font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;text-align:center;padding:14px 12px;vertical-align:bottom;border-bottom:2px solid #25493d;}
+  thead th.route-h{text-align:left;background:#284e42;min-width:248px;}
+  thead th small{display:block;font-weight:400;text-transform:none;letter-spacing:0;font-size:10px;opacity:.72;margin-top:3px;}
+  tbody td{padding:16px 12px;text-align:center;border-bottom:1px solid var(--line-soft);font-size:13.5px;color:var(--ink);vertical-align:top;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even) td{background:rgba(236,227,210,.35);}
+  tbody tr:hover td{background:rgba(194,90,43,.07);}
+
+  td.route{text-align:left;border-right:1px solid var(--line);}
+  .r-name{font-family:'Fraunces',serif;font-weight:600;font-size:19px;line-height:1.12;color:var(--ink);margin:0 0 4px;}
+  .r-note{display:block;font-size:11.5px;color:var(--ink-soft);line-height:1.4;margin-bottom:9px;}
+  .links{display:flex;flex-wrap:wrap;gap:6px;}
+  .links a{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;text-decoration:none;color:var(--forest);background:rgba(47,93,79,.09);border:1px solid rgba(47,93,79,.22);border-radius:999px;padding:4px 10px;transition:all .15s ease;}
+  .links a:hover{background:var(--rust);color:#f3ede1;border-color:var(--rust);}
+  .links a::before{content:"\2197";font-size:10px;opacity:.7;}
+
+  .profile-cell{min-width:138px;}
+  .ph-nums{display:block;font-family:'Fraunces',serif;font-size:13px;color:var(--forest);margin-bottom:6px;}
+  .ph-nums b{font-weight:600;}
+  .ph-nums .dot{color:var(--ink-soft);margin:0 5px;}
+  svg.profile{display:block;width:120px;height:34px;margin:0 auto;}
+  svg.profile polygon{fill:rgba(194,90,43,.14);}
+  svg.profile polyline{fill:none;stroke:var(--rust);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;}
+
+  .dir{text-align:left;min-width:150px;}
+  .dir .arrow{font-family:'Fraunces',serif;font-weight:600;color:var(--ink);font-size:14px;display:block;margin-bottom:3px;}
+  .dir .arrow span{color:var(--rust);}
+  .dir .why{font-size:11px;color:var(--ink-soft);line-height:1.38;}
+
+  .travel{text-align:left;font-size:12px;line-height:1.4;color:var(--ink-soft);min-width:150px;}
+  .travel .leg{display:block;margin-bottom:4px;}
+  .travel .leg:last-child{margin-bottom:0;}
+  .travel .tag{display:inline-block;width:42px;font-weight:600;color:var(--rust);text-transform:uppercase;font-size:9.5px;letter-spacing:.06em;}
+  .travel b{font-family:'Fraunces',serif;font-weight:600;color:var(--forest);font-size:13px;}
+
+  .rating{display:inline-flex;flex-direction:column;align-items:center;gap:4px;cursor:help;outline:none;}
+  .rating:focus-visible{box-shadow:0 0 0 2px var(--rust);border-radius:4px;}
+  .stars{position:relative;display:inline-block;font-size:16px;line-height:1;letter-spacing:2px;}
+  .stars::before{content:"\2605\2605\2605\2605\2605";color:var(--star-empty);}
+  .stars .fill{position:absolute;top:0;left:0;overflow:hidden;white-space:nowrap;color:var(--rust);}
+  .stars .fill::before{content:"\2605\2605\2605\2605\2605";}
+  .rating .val{font-size:11px;color:var(--ink-soft);font-variant-numeric:tabular-nums;}
+
+  /* floating tooltip */
+  .tt{position:fixed;z-index:50;max-width:230px;background:var(--ink);color:#f3ede1;font-size:12px;line-height:1.4;padding:8px 11px;border-radius:6px;box-shadow:0 10px 26px -10px rgba(0,0,0,.45);opacity:0;transform:translateY(2px);transition:opacity .12s ease;pointer-events:none;left:-9999px;top:-9999px;}
+  .tt.show{opacity:1;transform:translateY(0);}
+
+  footer{margin-top:24px;font-size:11.5px;color:var(--ink-soft);line-height:1.55;border-top:1px solid var(--line);padding-top:14px;}
+  footer b{color:var(--ink);font-weight:600;}
+  @media (max-width:600px){.r-name{font-size:17px;}thead th{font-size:10.5px;padding:11px 8px;}tbody td{padding:13px 8px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">Gravel · Samstag · ab Zürich</p>
+    <h1>Pässe für <em>~60 km / ~1200 Hm</em><br>ruhig, ruppig, velofreundlich</h1>
+    <p class="sub">Acht Touren im Charakter von Kunkels und Pragel. Distanz, Höhenmeter und Profile sind Richtwerte und hängen vom genauen Track ab. Sterne sind eine subjektive Einschätzung von 1 bis 5, fahr mit der Maus über die Sterne für die Begründung.</p>
+  </header>
+
+  <div class="legend">
+    <span class="item"><b>Anspruch</b> mehr = härter</span>
+    <span class="item"><b>Landschaft</b> mehr = schöner</span>
+    <span class="item"><b>Gravelanteil</b> mehr = mehr Schotter</span>
+    <span class="item"><b>Ruhe</b> mehr = weniger Autos</span>
+    <span class="hint">Höhenprofile sind schematisch, nur zur Veranschaulichung der Form (gleichmässig, Hügel, wellig oder Sägezahn).</span>
+  </div>
+
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th class="route-h">Route</th>
+          <th>Distanz · Höhe<small>Profil schematisch</small></th>
+          <th>Anspruch<small>Kondition</small></th>
+          <th>Landschaft<small>Aussicht</small></th>
+          <th>Gravel&shy;anteil<small>Belag</small></th>
+          <th>Ruhe<small>wenig Verkehr</small></th>
+          <th>Bevorzugte Richtung<small>empfohlen</small></th>
+          <th>An- &amp; Rückreise<small>Zürich HB</small></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="route">
+            <p class="r-name">Pragelpass</p>
+            <span class="r-note">Näfels, Klöntal, Pragel, Muotathal, Schwyz. Am Samstag für Motorfahrzeuge gesperrt.</span>
+            <span class="links">
+              <a href="https://www.einsiedeln.bike/cms/rundtouren/pragelpass/" target="_blank" rel="noopener">einsiedeln.bike</a>
+              <a href="https://www.komoot.com/de-de/tour/955423639" target="_blank" rel="noopener">komoot Fahrradtour</a>
+            </span>
+          </td>
+          <td class="profile-cell">
+            <span class="ph-nums"><b>60</b> km<span class="dot">·</span><b>1300</b> hm</span>
+            <svg class="profile" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="0,28 18,23 40,15 52,6 60,9 100,30 100,32 0,32"/>
+              <polyline points="0,28 18,23 40,15 52,6 60,9 100,30"/>
+            </svg>
+          </td>
+          <td><span class="rating" tabindex="0" data-tip="Steile 18%-Westrampe, verlangt im Aufstieg einiges."><span class="stars"><span class="fill" style="width:100%"></span></span><span class="val">5,0</span></span></td>
+          <td><span class="rating" tabindex="0" data-tip="Klöntalersee, wilde Muota und Karstlandschaft Silberen."><span class="stars"><span class="fill" style="width:100%"></span></span><span class="val">5,0</span></span></td>
+          <td><span class="rating" tabindex="0" data-tip="Mehrheitlich schmaler Asphalt, nur teils rau."><span class="stars"><span class="fill" style="width:50%"></span></span><span class="val">2,5</span></span></td>
+          <td><span class="rating" tabindex="0" data-tip="Am Samstag autofrei, aber bei Velofahrenden beliebt."><span class="stars"><span class="fill" style="width:80%"></span></span><span class="val">4,0</span></span></td>
+          <td class="dir">
+            <span class="arrow">Klöntal <span>&rarr;</span> Muotathal</span>
+            <span class="why">Schönerer Aufstieg am Klöntalersee, Abfahrt ins wilde Muotatal.</span>
+          </td>
+          <td class="travel">
+            <span class="leg"><span class="tag">Hin</span><b>1 h 5</b> nach Näfels-Mollis</span>
+            <span class="leg"><span class="tag">Zurück</span><b>50 min</b> ab Schwyz</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="route">
+            <p class="r-name">Vorder Höhi</p>
+            <span class="r-note">Runde ab Weesen über Amden und Starkenbach. Autofrei ausser Anwohner.</span>
+            <span class="links">
+              <a href="https://logbuch-schweiz.net/vordere-hoehi-fahrradtour/" target="_blank" rel="noopener">Logbuch Schweiz</a>
+              <a href="https://www.quaeldich.de/paesse/vorder-hoehi/" target="_blank" rel="noopener">quäldich Pass-Profil</a>
+            </span>
+          </td>
+          <td class="profile-cell">
+            <span class="ph-nums"><b>55</b> km<span class="dot">·</span><b>1300</b> hm</span>
+            <svg class="profile" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="0,30 25,16 50,5 75,16 100,29 100,32 0,32"/>
+              <polyline points="0,30 25,16 50,5 75,16 100,29"/>
+            </svg>
+          </td>
+          <td><span class="rating" tabindex="0" data-tip="Kurze steile Rampen, vor allem die Südseite ab Amden."><span class="stars"><span class="fill" style="width:80%"></span></span><span class="val">4,0</span></span></td>
+          <td><span class="rating" tabindex="0" data-tip="Hochmoor von nationaler Bedeutung, Blick Säntis bis Tödi."><span class="stars"><span class="fill" style="width:100%"></span></span><span class="val">5,0</span></span></td>
+          <td><span class="rating" tabindex="0" data-tip="Grobe Naturstrasse, hoher Schotteranteil über die Höhe."><span class="stars"><span class="fill" style="width:80%"></span></span><span class="val">4,0</span></span></td>
+          <td><span class="rating" tabindex="0" data-tip="Gesperrte Notstrasse, nur Anwohner und Alpbewirtschaftung."><span class="stars"><span class="fill" style="width:100%"></span></span><span class="val">5,0</span></span></td>
+          <td class="dir">
+            <span class="arrow">Starkenbach <span>&rarr;</span> Amden</span>
+            <span class="why">Sanftere Nordrampe hoch, die steile Südseite als Abfahrt.</span>
+          </td>
+          <td class="travel">
+            <span class="leg"><span class="tag">Hin</span><b>1 h</b> nach Weesen</span>
+            <span class="leg"><span class="tag">Zurück</span><b>1 h</b> ab Weesen (Runde)</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="route">
+            <p class="r-name">Ibergeregg-Schottervariante</p>
+            <span class="r-note">Runde ab Einsiedeln via Alpthal, Brunni, Alp Zwäcken. Forststrasse parallel zum Asphaltpass.</span>
+            <span class="links">
+              <a href="https://schweizmobil.ch/de/veloland/route-76" target="_blank" rel="noopener">SchweizMobil Route 76</a>
+              <a href="https://www.transa.ch/de/blog/velo/gravel-tour-richtig-planen/" target="_blank" rel="noopener">Transa Schotter-Umfahrung</a>
+            </span>
+          </td>
+          <td class="profile-cell">
+            <span class="ph-nums"><b>60</b> km<span class="dot">·</span><b>1200</b> hm</span>
+            <svg class="profile" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="0,29 30,18 52,7 70,12 100,28 100,32 0,32"/>
+              <polyline points="0,29 30,18 52,7 70,12 100,28"/>
+            </svg>
+          </td>
+          <td><span class="rating" tabindex="0" data-tip="Gleichmässiger Anstieg, gut dosierbar, keine Extremrampen."><span class="stars"><span class="fill" style="width:80%"></span></span><span class="val">4,0</span></span></td>
+          <td><span class="rating" tabindex="0" data-tip="Schwyzer Voralpen, Alpweiden und Mythen-Blick."><span class="stars"><span class="fill" style="width:80%"></span></span><span class="val">4,0</span></span></td>
+          <td><span class="rating" tabindex="0" data-tip="Fast durchgehend Forststrasse, sehr hoher Schotteranteil."><span class="stars"><span class="fill" style="width:100%"></span></span><span class="val">5,0</span></span></td>
+          <td><span class="rating" tabindex="0" data-tip="Schotterteil praktisch autofrei, nur kurze Asphaltquerungen."><span class="stars"><span class="fill" style="width:90%"></span></span><span class="val">4,5</span></span></td>
+          <td class="dir">
+            <span class="arrow">Alpthal <span>&rarr;</span> Oberiberg</span>
+            <span class="why">Gleichmässig hoch ab Einsiedeln, flowige Abfahrt ins Ybrig.</span>
+          </td>
+          <td class="travel">
+            <span class="leg"><span class="tag">Hin</span><b>1 h</b> nach Einsiedeln</span>
+            <span class="leg"><span class="tag">Zurück</span><b>1 h</b> ab Einsiedeln (Runde)</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="route">
+            <p class="r-name">Chrüzegg–Schnebelhorn</p>
+            <span class="r-note">Gratrunde im hintersten Tösstal ab Wald ZH. Nur Landwirtschaftsverkehr, am Schnebelhorn kurze Trage- oder Schiebepassage.</span>
+            <span class="links">
+              <a href="https://graveltouren.ch/02-tosstaler-hollenritt-gravelbike-variante/" target="_blank" rel="noopener">graveltouren.ch</a>
+              <a href="https://www.komoot.com/de-de/collection/889708/-44-verschiedene-bikerouten-ueber-die-chruezegg" target="_blank" rel="noopener">komoot Chrüzegg</a>
+            </span>
+          </td>
+          <td class="profile-cell">
+            <span class="ph-nums"><b>60</b> km<span class="dot">·</span><b>1300</b> hm</span>
+            <svg class="profile" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="0,28 12,20 22,26 34,14 46,22 58,10 70,20 82,13 100,27 100,32 0,32"/>
+              <polyline points="0,28 12,20 22,26 34,14 46,22 58,10 70,20 82,13 100,27"/>
+            </svg>
+          </td>
+          <td><span class="rating" tabindex="0" data-tip="Welliges Auf und Ab, dazu eine kurze Tragepassage."><span class="stars"><span class="fill" style="width:80%"></span></span><span class="val">4,0</span></span></td>
+          <td><span class="rating" tabindex="0" data-tip="Aussichtsreiche Gratwege im hintersten Tösstal."><span class="stars"><span class="fill" style="width:80%"></span></span><span class="val">4,0</span></span></td>
+          <td><span class="rating" tabindex="0" data-tip="Lange Schotterabschnitte, einzelne Trails nicht durchgehend fahrbar."><span class="stars"><span class="fill" style="width:80%"></span></span><span class="val">4,0</span></span></td>
+          <td><span class="rating" tabindex="0" data-tip="Abgelegen, praktisch nur Landwirtschaftsverkehr."><span class="stars"><span class="fill" style="width:100%"></span></span><span class="val">5,0</span></span></td>
+          <td class="dir">
+            <span class="arrow">Wald ZH <span>&rarr;</span> Steg</span>
+            <span class="why">Über den Grat, Schnebelhorn von der besser fahrbaren Seite.</span>
+          </td>
+          <td class="travel">
+            <span class="leg"><span class="tag">Hin</span><b>50 min</b> nach Wald ZH</span>
+            <span class="leg"><span class="tag">Zurück</span><b>50 min</b> ab Wald ZH (Runde)</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="route">
+            <p class="r-name">Kunkelspass</p>
+            <span class="r-note">Querung Bad Ragaz, Vättis, Kunkels, Tamins. Naturstrasse oben, autofrei, unbeleuchtete Tunnel in der Abfahrt (Licht mitnehmen).</span>
+            <span class="links">
+              <a href="https://www.myswitzerland.com/de-ch/erlebnisse/route/kunkels-bike/" target="_blank" rel="noopener">MySwitzerland Kunkels</a>
+              <a href="https://www.komoot.com/de-de/smarttour/5503301" target="_blank" rel="noopener">komoot Kunkels-Runde</a>
+            </span>
+          </td>
+          <td class="profile-cell">
+            <span class="ph-nums"><b>50</b> km<span class="dot">·</span><b>1100</b> hm</span>
+            <svg class="profile" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="0,30 22,23 45,13 68,5 78,22 100,30 100,32 0,32"/>
+              <polyline points="0,30 22,23 45,13 68,5 78,22 100,30"/>
+            </svg>
+          </td>
+          <td><span class="rating" tabindex="0" data-tip="Langer, gleichmässiger Anstieg, technisch wenig anspruchsvoll."><span class="stars"><span class="fill" style="width:60%"></span></span><span class="val">3,0</span></span></td>
+          <td><span class="rating" tabindex="0" data-tip="Calanda-Umrundung, wilder Talkessel, Rheinblick."><span class="stars"><span class="fill" style="width:100%"></span></span><span class="val">5,0</span></span></td>
+          <td><span class="rating" tabindex="0" data-tip="Naturstrasse über die Höhe und in der Abfahrt nach Tamins."><span class="stars"><span class="fill" style="width:80%"></span></span><span class="val">4,0</span></span></td>
+          <td><span class="rating" tabindex="0" data-tip="Schlussaufstieg und Passhöhe abseits des Verkehrs."><span class="stars"><span class="fill" style="width:100%"></span></span><span class="val">5,0</span></span></td>
+          <td class="dir">
+            <span class="arrow">Bad Ragaz <span>&rarr;</span> Tamins</span>
+            <span class="why">Teer hoch von der St. Galler Seite, Schotterabfahrt nach Tamins.</span>
+          </td>
+          <td class="travel">
+            <span class="leg"><span class="tag">Hin</span><b>1 h</b> nach Bad Ragaz</span>
+            <span class="leg"><span class="tag">Zurück</span><b>1 h 20</b> ab Reichenau / Chur</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="route">
+            <p class="r-name">Hörnli</p>
+            <span class="r-note">Runde ab Steg im Tösstal über die Althörnli-Strasse. Aussichtsgipfel des Zürcher Oberlandes, ruhige Zufahrt.</span>
+            <span class="links">
+              <a href="https://www.komoot.com/de-de/guide/24102/radtouren-rund-um-fischenthal" target="_blank" rel="noopener">komoot Radtouren</a>
+              <a href="https://www.hikr.org/tour/post88377.html" target="_blank" rel="noopener">Biketour-Bericht</a>
+            </span>
+          </td>
+          <td class="profile-cell">
+            <span class="ph-nums"><b>55</b> km<span class="dot">·</span><b>1200</b> hm</span>
+            <svg class="profile" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="0,29 28,18 50,8 72,18 100,29 100,32 0,32"/>
+              <polyline points="0,29 28,18 50,8 72,18 100,29"/>
+            </svg>
+          </td>
+          <td><span class="rating" tabindex="0" data-tip="Gleichmässiger Aufstieg auf breiter Naturstrasse, gut machbar."><span class="stars"><span class="fill" style="width:70%"></span></span><span class="val">3,5</span></span></td>
+          <td><span class="rating" tabindex="0" data-tip="Aussichtsgipfel des Zürcher Oberlandes, weites Alpenpanorama."><span class="stars"><span class="fill" style="width:80%"></span></span><span class="val">4,0</span></span></td>
+          <td><span class="rating" tabindex="0" data-tip="Kieswege im Aufstieg, einzelne Asphaltstücke im Tal."><span class="stars"><span class="fill" style="width:80%"></span></span><span class="val">4,0</span></span></td>
+          <td><span class="rating" tabindex="0" data-tip="Ruhige Zufahrt, der Gipfel selbst ist gut besucht."><span class="stars"><span class="fill" style="width:80%"></span></span><span class="val">4,0</span></span></td>
+          <td class="dir">
+            <span class="arrow">Steg <span>&rarr;</span> Hörnli <span>&rarr;</span> Wald</span>
+            <span class="why">Über die Althörnli-Strasse hoch, weite Abfahrt ins Tösstal.</span>
+          </td>
+          <td class="travel">
+            <span class="leg"><span class="tag">Hin</span><b>55 min</b> nach Steg ZH</span>
+            <span class="leg"><span class="tag">Zurück</span><b>55 min</b> ab Steg ZH (Runde)</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="route">
+            <p class="r-name">Glaubenberg-Schottervariante</p>
+            <span class="r-note">Ab Alpnach via Horweli, Lochalp, Langis auf den Glaubenberg. Lange Schotterstrassen, kurzes Wanderweg-Stück.</span>
+            <span class="links">
+              <a href="https://www.velojournal.ch/aktuell/nachrichten/detail/flotter-schotter-schoene-gravelbike-touren-in-der-schweiz/" target="_blank" rel="noopener">Velojournal Flotter Schotter</a>
+              <a href="https://www.komoot.com/de-de/guide/3440993/gravelbiken-in-zentralschweiz" target="_blank" rel="noopener">komoot Gravel Zentralschweiz</a>
+            </span>
+          </td>
+          <td class="profile-cell">
+            <span class="ph-nums"><b>55</b> km<span class="dot">·</span><b>1300</b> hm</span>
+            <svg class="profile" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="0,30 25,22 50,13 72,5 84,20 100,29 100,32 0,32"/>
+              <polyline points="0,30 25,22 50,13 72,5 84,20 100,29"/>
+            </svg>
+          </td>
+          <td><span class="rating" tabindex="0" data-tip="Langer Schotteranstieg, kurzes Wanderweg-Stück zum Schieben."><span class="stars"><span class="fill" style="width:80%"></span></span><span class="val">4,0</span></span></td>
+          <td><span class="rating" tabindex="0" data-tip="Idyllisches Schlierental, Moorlandschaft auf der Höhe."><span class="stars"><span class="fill" style="width:90%"></span></span><span class="val">4,5</span></span></td>
+          <td><span class="rating" tabindex="0" data-tip="Lange Schotterstrassen, nur kurz Asphalt am Pass."><span class="stars"><span class="fill" style="width:90%"></span></span><span class="val">4,5</span></span></td>
+          <td><span class="rating" tabindex="0" data-tip="Abgelegene Höfwege, am Pass etwas mehr Verkehr."><span class="stars"><span class="fill" style="width:80%"></span></span><span class="val">4,0</span></span></td>
+          <td class="dir">
+            <span class="arrow">Alpnach <span>&rarr;</span> Glaubenberg</span>
+            <span class="why">Schotter hoch via Horweli und Langis, Asphaltabfahrt nach Entlebuch.</span>
+          </td>
+          <td class="travel">
+            <span class="leg"><span class="tag">Hin</span><b>1 h 15</b> nach Alpnach Dorf</span>
+            <span class="leg"><span class="tag">Zurück</span><b>1 h 30</b> ab Entlebuch</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="route">
+            <p class="r-name">Napf · Lüderenalp</p>
+            <span class="r-note">Runde ab Langnau über die Lüderenalp ins Napf-Höger. Einsames Emmentaler Hügelparadies, am weitesten von Zürich.</span>
+            <span class="links">
+              <a href="https://logbuch-schweiz.net/luederenalp/" target="_blank" rel="noopener">Logbuch Schweiz</a>
+              <a href="https://www.komoot.com/de-de/collection/2748135/-emmental-napf-eine-so-vielseitige-velogegend" target="_blank" rel="noopener">komoot Emmental/Napf</a>
+            </span>
+          </td>
+          <td class="profile-cell">
+            <span class="ph-nums"><b>60</b> km<span class="dot">·</span><b>1300</b> hm</span>
+            <svg class="profile" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="0,27 14,18 26,24 38,12 50,20 62,9 74,19 88,14 100,26 100,32 0,32"/>
+              <polyline points="0,27 14,18 26,24 38,12 50,20 62,9 74,19 88,14 100,26"/>
+            </svg>
+          </td>
+          <td><span class="rating" tabindex="0" data-tip="Endloses Auf und Ab, einzelne Rampen bis über 20 Prozent."><span class="stars"><span class="fill" style="width:90%"></span></span><span class="val">4,5</span></span></td>
+          <td><span class="rating" tabindex="0" data-tip="Emmentaler Hügelparadies, einsame Höfe und Grate."><span class="stars"><span class="fill" style="width:90%"></span></span><span class="val">4,5</span></span></td>
+          <td><span class="rating" tabindex="0" data-tip="Mix aus Kiesstrassen und schmalen Höfsträsschen."><span class="stars"><span class="fill" style="width:80%"></span></span><span class="val">4,0</span></span></td>
+          <td><span class="rating" tabindex="0" data-tip="Praktisch nur Landwirtschaftsverkehr, sehr einsam."><span class="stars"><span class="fill" style="width:100%"></span></span><span class="val">5,0</span></span></td>
+          <td class="dir">
+            <span class="arrow">Langnau <span>&rarr;</span> Lüderenalp</span>
+            <span class="why">Über die Höger zur Lüderenalp, welliger Grat und Schotterabfahrt zurück.</span>
+          </td>
+          <td class="travel">
+            <span class="leg"><span class="tag">Hin</span><b>1 h 30</b> nach Langnau i.E.</span>
+            <span class="leg"><span class="tag">Zurück</span><b>1 h 30</b> ab Langnau i.E. (Runde)</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    <b>Hinweis:</b> Vor dem Start kurz allfällige Sperrungen und Belagsverhältnisse prüfen, gerade nach Regen auf den Naturstrassen. Beim Pragel macht die Wochenend-Sperre den Reiz aus, ist aber bei Velofahrenden entsprechend beliebt. Vorder Höhi und Chrüzegg–Schnebelhorn sind verkehrsmässig am ruhigsten und treffen dein Profil am genauesten. Bei Querungen lohnt sich der Blick auf den Fahrplan der Rückreise, die Anschlüsse ab Schwyz und Reichenau sind nicht immer dicht getaktet.
+  </footer>
+</div>
+
+<div id="tt" class="tt" role="tooltip"></div>
+<script>
+(function(){
+  var tt=document.getElementById('tt');
+  function place(el){
+    var t=el.getAttribute('data-tip'); if(!t) return;
+    tt.textContent=t;
+    tt.classList.add('show');
+    var r=el.getBoundingClientRect();
+    var w=tt.offsetWidth, h=tt.offsetHeight;
+    var x=r.left + r.width/2 - w/2;
+    var y=r.top - h - 9;
+    if(y<4){ y=r.bottom+9; }
+    x=Math.max(6, Math.min(x, window.innerWidth - w - 6));
+    tt.style.left=x+'px';
+    tt.style.top=y+'px';
+  }
+  function hide(){ tt.classList.remove('show'); tt.style.left='-9999px'; tt.style.top='-9999px'; }
+  document.querySelectorAll('[data-tip]').forEach(function(el){
+    el.addEventListener('mouseenter', function(){ place(el); });
+    el.addEventListener('mouseleave', hide);
+    el.addEventListener('focus', function(){ place(el); });
+    el.addEventListener('blur', hide);
+    el.addEventListener('click', function(e){ e.stopPropagation(); place(el); });
+  });
+  document.addEventListener('click', hide);
+  window.addEventListener('scroll', hide, true);
+  window.addEventListener('resize', hide);
+})();
+</script>
+</body>
+</html>
