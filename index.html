@@ -62,6 +62,8 @@
   svg.profile{display:block;width:120px;height:34px;margin:0 auto;}
   svg.profile polygon{fill:rgba(194,90,43,.14);}
   svg.profile polyline{fill:none;stroke:var(--rust);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;}
+  .profile-dir{display:block;font-size:9.5px;color:var(--ink-soft);text-align:center;margin-top:4px;letter-spacing:.02em;font-style:italic;line-height:1.25;}
+  .profile-dir em{font-style:normal;color:var(--rust);margin:0 2px;}
 
   .dir{text-align:left;min-width:150px;}
   .dir .arrow{font-family:'Fraunces',serif;font-weight:600;color:var(--ink);font-size:14px;display:block;margin-bottom:3px;}
@@ -134,9 +136,10 @@
           <td class="profile-cell">
             <span class="ph-nums"><b>60</b> km<span class="dot">·</span><b>1300</b> hm</span>
             <svg class="profile" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
-              <polygon points="0,28 18,23 40,15 52,6 60,9 100,30 100,32 0,32"/>
-              <polyline points="0,28 18,23 40,15 52,6 60,9 100,30"/>
+              <polygon points="0,30 27,21 43,5 60,26 87,29 100,29 100,32 0,32"/>
+              <polyline points="0,30 27,21 43,5 60,26 87,29 100,29"/>
             </svg>
+            <span class="profile-dir">Näfels <em>→</em> Pragel <em>→</em> Schwyz</span>
           </td>
           <td><span class="rating" tabindex="0" data-tip="Steile 18%-Westrampe, verlangt im Aufstieg einiges."><span class="stars"><span class="fill" style="width:100%"></span></span><span class="val">5,0</span></span></td>
           <td><span class="rating" tabindex="0" data-tip="Klöntalersee, wilde Muota und Karstlandschaft Silberen."><span class="stars"><span class="fill" style="width:100%"></span></span><span class="val">5,0</span></span></td>
@@ -163,9 +166,10 @@
           <td class="profile-cell">
             <span class="ph-nums"><b>55</b> km<span class="dot">·</span><b>1300</b> hm</span>
             <svg class="profile" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
-              <polygon points="0,30 25,16 50,5 75,16 100,29 100,32 0,32"/>
-              <polyline points="0,30 25,16 50,5 75,16 100,29"/>
+              <polygon points="0,30 44,23 62,5 76,19 100,30 100,32 0,32"/>
+              <polyline points="0,30 44,23 62,5 76,19 100,30"/>
             </svg>
+            <span class="profile-dir">Weesen <em>→</em> Starkenbach <em>→</em> Amden <em>→</em> Weesen</span>
           </td>
           <td><span class="rating" tabindex="0" data-tip="Kurze steile Rampen, vor allem die Südseite ab Amden."><span class="stars"><span class="fill" style="width:80%"></span></span><span class="val">4,0</span></span></td>
           <td><span class="rating" tabindex="0" data-tip="Hochmoor von nationaler Bedeutung, Blick Säntis bis Tödi."><span class="stars"><span class="fill" style="width:100%"></span></span><span class="val">5,0</span></span></td>
@@ -192,9 +196,10 @@
           <td class="profile-cell">
             <span class="ph-nums"><b>60</b> km<span class="dot">·</span><b>1200</b> hm</span>
             <svg class="profile" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
-              <polygon points="0,29 30,18 52,7 70,12 100,28 100,32 0,32"/>
-              <polyline points="0,29 30,18 52,7 70,12 100,28"/>
+              <polygon points="0,30 10,26 30,5 37,20 100,30 100,32 0,32"/>
+              <polyline points="0,30 10,26 30,5 37,20 100,30"/>
             </svg>
+            <span class="profile-dir">Einsiedeln <em>→</em> Ibergeregg <em>→</em> Oberiberg <em>→</em> Einsiedeln</span>
           </td>
           <td><span class="rating" tabindex="0" data-tip="Gleichmässiger Anstieg, gut dosierbar, keine Extremrampen."><span class="stars"><span class="fill" style="width:80%"></span></span><span class="val">4,0</span></span></td>
           <td><span class="rating" tabindex="0" data-tip="Schwyzer Voralpen, Alpweiden und Mythen-Blick."><span class="stars"><span class="fill" style="width:80%"></span></span><span class="val">4,0</span></span></td>
@@ -224,6 +229,7 @@
               <polygon points="0,28 12,20 22,26 34,14 46,22 58,10 70,20 82,13 100,27 100,32 0,32"/>
               <polyline points="0,28 12,20 22,26 34,14 46,22 58,10 70,20 82,13 100,27"/>
             </svg>
+            <span class="profile-dir">Wald ZH <em>→</em> Chrüzegg <em>→</em> Schnebelhorn <em>→</em> Steg</span>
           </td>
           <td><span class="rating" tabindex="0" data-tip="Welliges Auf und Ab, dazu eine kurze Tragepassage."><span class="stars"><span class="fill" style="width:80%"></span></span><span class="val">4,0</span></span></td>
           <td><span class="rating" tabindex="0" data-tip="Aussichtsreiche Gratwege im hintersten Tösstal."><span class="stars"><span class="fill" style="width:80%"></span></span><span class="val">4,0</span></span></td>
@@ -250,9 +256,10 @@
           <td class="profile-cell">
             <span class="ph-nums"><b>50</b> km<span class="dot">·</span><b>1100</b> hm</span>
             <svg class="profile" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
-              <polygon points="0,30 22,23 45,13 68,5 78,22 100,30 100,32 0,32"/>
-              <polyline points="0,30 22,23 45,13 68,5 78,22 100,30"/>
+              <polygon points="0,30 26,17 44,5 66,26 100,28 100,32 0,32"/>
+              <polyline points="0,30 26,17 44,5 66,26 100,28"/>
             </svg>
+            <span class="profile-dir">Bad Ragaz <em>→</em> Kunkels <em>→</em> Tamins <em>→</em> Chur</span>
           </td>
           <td><span class="rating" tabindex="0" data-tip="Langer, gleichmässiger Anstieg, technisch wenig anspruchsvoll."><span class="stars"><span class="fill" style="width:60%"></span></span><span class="val">3,0</span></span></td>
           <td><span class="rating" tabindex="0" data-tip="Calanda-Umrundung, wilder Talkessel, Rheinblick."><span class="stars"><span class="fill" style="width:100%"></span></span><span class="val">5,0</span></span></td>
@@ -279,9 +286,10 @@
           <td class="profile-cell">
             <span class="ph-nums"><b>55</b> km<span class="dot">·</span><b>1200</b> hm</span>
             <svg class="profile" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
-              <polygon points="0,29 28,18 50,8 72,18 100,29 100,32 0,32"/>
-              <polyline points="0,29 28,18 50,8 72,18 100,29"/>
+              <polygon points="0,29 33,5 54,29 100,28 100,32 0,32"/>
+              <polyline points="0,29 33,5 54,29 100,28"/>
             </svg>
+            <span class="profile-dir">Steg ZH <em>→</em> Hörnli <em>→</em> Wald <em>→</em> Steg</span>
           </td>
           <td><span class="rating" tabindex="0" data-tip="Gleichmässiger Aufstieg auf breiter Naturstrasse, gut machbar."><span class="stars"><span class="fill" style="width:70%"></span></span><span class="val">3,5</span></span></td>
           <td><span class="rating" tabindex="0" data-tip="Aussichtsgipfel des Zürcher Oberlandes, weites Alpenpanorama."><span class="stars"><span class="fill" style="width:80%"></span></span><span class="val">4,0</span></span></td>
@@ -308,9 +316,10 @@
           <td class="profile-cell">
             <span class="ph-nums"><b>55</b> km<span class="dot">·</span><b>1300</b> hm</span>
             <svg class="profile" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
-              <polygon points="0,30 25,22 50,13 72,5 84,20 100,29 100,32 0,32"/>
-              <polyline points="0,30 25,22 50,13 72,5 84,20 100,29"/>
+              <polygon points="0,30 27,15 40,7 51,5 100,24 100,32 0,32"/>
+              <polyline points="0,30 27,15 40,7 51,5 100,24"/>
             </svg>
+            <span class="profile-dir">Alpnach <em>→</em> Glaubenberg <em>→</em> Entlebuch</span>
           </td>
           <td><span class="rating" tabindex="0" data-tip="Langer Schotteranstieg, kurzes Wanderweg-Stück zum Schieben."><span class="stars"><span class="fill" style="width:80%"></span></span><span class="val">4,0</span></span></td>
           <td><span class="rating" tabindex="0" data-tip="Idyllisches Schlierental, Moorlandschaft auf der Höhe."><span class="stars"><span class="fill" style="width:90%"></span></span><span class="val">4,5</span></span></td>
@@ -340,6 +349,7 @@
               <polygon points="0,27 14,18 26,24 38,12 50,20 62,9 74,19 88,14 100,26 100,32 0,32"/>
               <polyline points="0,27 14,18 26,24 38,12 50,20 62,9 74,19 88,14 100,26"/>
             </svg>
+            <span class="profile-dir">Langnau <em>→</em> Lüderenalp <em>→</em> Langnau</span>
           </td>
           <td><span class="rating" tabindex="0" data-tip="Endloses Auf und Ab, einzelne Rampen bis über 20 Prozent."><span class="stars"><span class="fill" style="width:90%"></span></span><span class="val">4,5</span></span></td>
           <td><span class="rating" tabindex="0" data-tip="Emmentaler Hügelparadies, einsame Höfe und Grate."><span class="stars"><span class="fill" style="width:90%"></span></span><span class="val">4,5</span></span></td>
